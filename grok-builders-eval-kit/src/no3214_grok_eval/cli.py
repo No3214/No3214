@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 from typing import Sequence
 
@@ -61,12 +62,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.output:
         if args.output.exists() and not args.overwrite:
             parser.error(f"output already exists: {args.output}; pass --overwrite to replace it")
+        temporary: Path | None = None
         try:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            temporary = args.output.with_name(args.output.name + ".tmp")
-            temporary.write_text(rendered, encoding="utf-8")
-            temporary.replace(args.output)
+            fd, temporary_name = tempfile.mkstemp(
+                prefix=f".{args.output.name}.", suffix=".tmp", dir=args.output.parent
+            )
+            temporary = Path(temporary_name)
+            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+                handle.write(rendered)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(temporary, args.output)
         except OSError as exc:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
             parser.error(f"could not write report: {exc.__class__.__name__}")
     else:
         sys.stdout.write(rendered)
