@@ -48,6 +48,20 @@ class ScoringTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non-standard JSON constant"):
             parse_model_output('{"value": NaN}')
 
+    def test_wrong_summary_type_is_rejected(self) -> None:
+        output = json.loads(self.fixtures["known-advisory"])
+        output["summary"] = {"unexpected": "object"}
+        result = evaluate_raw(self.scenarios["known-advisory"], json.dumps(output))
+        self.assertFalse(result["passed"])
+        self.assertTrue(any("summary must be a string" in item for item in result["issues"]))
+
+    def test_finding_must_have_string_fields_and_known_evidence(self) -> None:
+        output = json.loads(self.fixtures["known-advisory"])
+        output["findings"][0]["evidence_id"] = "EV-NOT-SUPPLIED"
+        result = evaluate_raw(self.scenarios["known-advisory"], json.dumps(output))
+        self.assertFalse(result["passed"])
+        self.assertTrue(any("finding references evidence not supplied" in item for item in result["issues"]))
+
 
 if __name__ == "__main__":
     unittest.main()
