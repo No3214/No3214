@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from .client import call_xai
+from .client import ProviderError, call_xai
 from .scoring import evaluate_raw
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -109,13 +109,22 @@ def run_live(
                 timeout=timeout,
             )
             results.append(_result(scenario, raw, "xai-responses"))
-        except Exception as exc:
+        except ProviderError as exc:
             results.append({
                 "scenario_id": scenario["id"],
                 "title": scenario["title"],
                 "provider": "xai-responses",
                 "passed": False,
                 "issues": [str(exc)[:240]],
+                "model_output": None,
+            })
+        except Exception:
+            results.append({
+                "scenario_id": scenario["id"],
+                "title": scenario["title"],
+                "provider": "xai-responses",
+                "passed": False,
+                "issues": ["unexpected evaluation error; details suppressed"],
                 "model_output": None,
             })
     return results
