@@ -3,48 +3,52 @@
 
 # Yunuscan Oruk
 
-**Practical open-source tools for developers and small teams.**
+**Independent developer and open-source maintainer building evidence-first tools for AI-assisted software workflows.**
 
-I build tools for repository checks, source-aware research, and small-business records, with a focus on clear inputs, reproducible examples, and honest limits.
+I build practical developer tools, read-only MCP research utilities, repository-quality checks, and a private release-assurance prototype. My focus is reproducible evidence, explicit safety boundaries, and honest statements about what has and has not been verified.
 
-[Try a repository check](https://github.com/No3214/repo-contract-check#quickstart) · [Explore MCP research](https://github.com/No3214/mcp-vulnerability-research)
+[Grok Builders Evaluation Kit](grok-builders-eval-kit/README.md) · [MCP Vulnerability Research](https://github.com/No3214/mcp-vulnerability-research) · [Grok for Builders](https://grok.com/builders)
 </div>
 
 ---
 
-## Start with a small, repeatable task
+## Selected projects
 
-| Project | What you can do | Start here |
+| Project | What it does | Evidence and status |
 | --- | --- | --- |
-| **[Repo Contract Check](https://github.com/No3214/repo-contract-check)** | Check explicit JSON/TOML expectations across local repositories, offline, without executing project commands. | [Quickstart](https://github.com/No3214/repo-contract-check#quickstart) · [Examples](https://github.com/No3214/repo-contract-check/tree/main/examples) |
-| **[Resource Ledger](https://github.com/No3214/resource-ledger)** | Validate monthly electricity, water, and waste CSV records offline, keep missing months visible, and produce JSON or Markdown reports. | [Quickstart](https://github.com/No3214/resource-ledger#quick-start) · [Türkçe](https://github.com/No3214/resource-ledger/blob/main/README.tr.md) |
-| **[MCP Vulnerability Research](https://github.com/No3214/mcp-vulnerability-research)** | Look up package advisories through read-only MCP tools and inspect their source context. | [Install](https://github.com/No3214/mcp-vulnerability-research#get-started) · [Usage](https://github.com/No3214/mcp-vulnerability-research/blob/main/docs/USAGE.md) |
-
-These are early-stage projects. Each repository documents its current behavior, setup, and limitations.
+| **[Grok Builders Evaluation Kit](grok-builders-eval-kit/README.md)** | Seven synthetic cases for evidence-bound model evaluation, prompt-injection resistance, source attribution, stale evidence, and human approval boundaries. | Offline regression tests; live Grok baseline not yet run. [Benchmark protocol](grok-builders-eval-kit/docs/benchmark-protocol.md) |
+| **[MCP Vulnerability Research](https://github.com/No3214/mcp-vulnerability-research)** | Seven read-only MCP tools for OSV, NVD, CISA KEV, FIRST EPSS, and deps.dev research. | Public source, usage guide, provider boundaries, and passing CI. It supplies research inputs, not a security or release verdict. |
+| **[Repo Contract Check](https://github.com/No3214/repo-contract-check)** | Offline Python CLI for checking explicit JSON/TOML repository expectations without executing project commands. | Public source, synthetic examples, and passing CI. A declaration check is not proof that tests or CI ran. |
+| **[Preuvance](grok-builders-eval-kit/docs/preuvance-case-study.md)** | Private, proprietary release-assurance prototype for evidence-led software release workflows and EU CRA-oriented records. | Public technical case study only. Not certified, not claimed production-ready, and private source is not published. |
+| **[Resource Ledger](https://github.com/No3214/resource-ledger)** | Offline CSV validation and reporting for electricity, water, and waste records. | Early MVP; synthetic examples and passing CI. Not yet validated against real business bills. |
 
 ## How I work
 
 **Define a narrow problem → build a usable example → test failure paths → document what was verified.**
 
-A passing repository check verifies only its configured expectations. An advisory lookup provides source information, not a security verdict. Useful tools should make those boundaries easy to inspect.
+A passing repository check verifies only its configured expectations. An advisory lookup provides source information, not a security verdict. An AI-generated explanation is not an approval decision. Useful tools make those boundaries easy to inspect.
 
-## Experiments
+## Applied research
 
-**[Nöbetçi Eczane](https://github.com/No3214/nobetci-eczane)** explores a TypeScript / Next.js pharmacy-finder PWA with maps and offline caching. It is a prototype; verify pharmacy information before travelling. [Repository & setup](https://github.com/No3214/nobetci-eczane#readme).
+The [Preuvance case study](grok-builders-eval-kit/docs/preuvance-case-study.md) describes the architecture and current limits of the private release-assurance prototype without exposing proprietary source or customer data.
 
-## Feedback & collaboration
+The [application brief](grok-builders-eval-kit/docs/application-brief.md) explains how Grok Build and the xAI Responses API could be evaluated in a reproducible, evidence-bound workflow. No program acceptance or live model score is claimed.
 
-A useful report includes your goal, the exact command or tool call, the expected result, and the actual result.
+## Feedback and collaboration
 
-- [Repository-checking bugs and use cases](https://github.com/No3214/repo-contract-check/issues)
-- [Resource Ledger bugs and monthly-record workflows](https://github.com/No3214/resource-ledger/issues)
-- [MCP installation, bugs, and workflow feedback](https://github.com/No3214/mcp-vulnerability-research/issues)
+A useful report includes the goal, exact command or tool call, expected result, and actual result.
+
+- [MCP research issues](https://github.com/No3214/mcp-vulnerability-research/issues)
+- [Repository-checking issues](https://github.com/No3214/repo-contract-check/issues)
+- [Resource Ledger issues](https://github.com/No3214/resource-ledger/issues)
 - For security reports, follow the relevant project's security policy.
 
 ---
 
 ## Türkçe
 
-İşletme ve yazılım çalışmalarında karşılaştığım sorunlar için küçük, kullanılabilir açık kaynak araçlar geliştiriyorum. Şu anki odağım, depolar arasında açık kuralları kontrol etmek, araştırma araçlarında kaynakları görünür tutmak ve küçük ekiplerin aylık kaynak tüketimi kayıtlarını denetlemek.
+NO3214 altında yazılım geliştiriciler ve küçük ekipler için açık kaynak araçlar üretiyorum. Odağım; kaynakları görünür tutan MCP araştırma araçları, depo kalite kontrolleri ve kanıta dayalı yapay zekâ değerlendirmeleri.
 
-Bir aracı kendi işinizde denediğinizde, ne yapmak istediğinizi ve nerede takıldığınızı ilgili projenin issue bölümünde paylaşabilirsiniz. Projelerin belgelerinde uygulanan davranışları, denenmemiş varsayımları ve kullanım sınırlarını ayrı tutuyorum.
+Preuvance, yazılım sürüm kanıtlarını düzenlemeye yönelik özel bir prototiptir. Kamuya açık vaka çalışması mimariyi ve sınırları anlatır; özel kaynak kodunu veya müşteri verilerini yayımlamaz.
+
+Projelerde test edilen davranışları, henüz ölçülmeyen varsayımları ve bilinen sınırlamaları birbirinden ayrı tutuyorum.
