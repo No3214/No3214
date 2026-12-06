@@ -1,0 +1,40 @@
+name: Grok Builders Evaluation Kit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "grok-builders-eval-kit/**"
+      - ".github/workflows/grok-builders-eval.yml"
+  pull_request:
+    paths:
+      - "grok-builders-eval-kit/**"
+      - ".github/workflows/grok-builders-eval.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: grok-builders-eval-kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile source and tests
+        run: python -m compileall -q src tests
+      - name: Run offline regression tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Verify offline report
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m no3214_grok_eval > report.json
+          python -c "import json; r=json.load(open('report.json', encoding='utf-8')); assert r['mode']=='offline-fixtures' and r['total']==7 and r['passed']==7 and r['failed']==0"
