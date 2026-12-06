@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="260" viewBox="0 0 1080 260" role="img" aria-label="Yunuscan Oruk — NO3214 Developer Profile Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#131922"/>
+    </linearGradient>
+    <style>
+      .outer { fill: url(#bgGrad); stroke: #30363D; stroke-width: 1.5; }
+      .grid { stroke: #1B222C; stroke-width: 1; }
+      .eyebrow { font: 600 12px "JetBrains Mono", "Fira Code", monospace; fill: #58A6FF; letter-spacing: 1.4px; }
+      .name { font: 700 32px "Inter", "Segoe UI", system-ui, sans-serif; fill: #F0F6FC; }
+      .tagline { font: 400 13.5px "Inter", "Segoe UI", system-ui, sans-serif; fill: #9EA7B3; }
+      .pill { fill: #161B22; stroke: #30363D; stroke-width: 1.2; }
+      .pill-title { font: 600 12.5px "JetBrains Mono", "Fira Code", monospace; fill: #F0F6FC; }
+      .pill-sub { font: 400 11.5px "Inter", "Segoe UI", system-ui, sans-serif; fill: #8B949E; }
+      .dot-green { fill: #3FB950; }
+      .dot-blue { fill: #58A6FF; }
+      .dot-amber { fill: #D29922; }
+      .monogram-box { fill: #161B22; stroke: #388BFD; stroke-width: 1.5; }
+      .monogram-txt { font: 700 22px "JetBrains Mono", "Fira Code", monospace; fill: #58A6FF; }
+    </style>
+  </defs>
+
+  <rect class="outer" x="1" y="1" width="1078" height="258" rx="14"/>
+
+  <!-- Subtle engineering grid lines -->
+  <line class="grid" x1="0" y1="64" x2="1080" y2="64"/>
+  <line class="grid" x1="0" y1="168" x2="1080" y2="168"/>
+  <line class="grid" x1="840" y1="0" x2="840" y2="168"/>
+
+  <!-- Monogram badge -->
+  <rect class="monogram-box" x="32" y="28" width="60" height="60" rx="12"/>
+  <text class="monogram-txt" x="62" y="65" text-anchor="middle">NO</text>
+
+  <!-- Identity block -->
+  <text class="eyebrow" x="112" y="42">GITHUB.COM/NO3214 · OPEN-SOURCE MAINTAINER</text>
+  <text class="name" x="112" y="76">Yunuscan Oruk</text>
+  <text class="tagline" x="112" y="106">Evidence-first AI tooling, MCP vulnerability research &amp; deterministic repository checks</text>
+
+  <!-- Right engineering principle block -->
+  <text class="eyebrow" x="862" y="42">CORE INVARIANTS</text>
+  <text class="pill-sub" x="862" y="68">· Provenance before verdict</text>
+  <text class="pill-sub" x="862" y="88">· Untrusted evidence fenced</text>
+  <text class="pill-sub" x="862" y="108">· Human release authority</text>
+
+  <!-- 4 Public Tool Modules -->
+  <rect class="pill" x="32" y="182" width="244" height="58" rx="8"/>
+  <circle class="dot-green" cx="50" cy="204" r="4.5"/>
+  <text class="pill-title" x="64" y="208">mcp-vulnerability-research</text>
+  <text class="pill-sub" x="50" y="227">7 read-only MCP tools · OSV/NVD/KEV</text>
+
+  <rect class="pill" x="290" y="182" width="244" height="58" rx="8"/>
+  <circle class="dot-blue" cx="308" cy="204" r="4.5"/>
+  <text class="pill-title" x="322" y="208">grok-builders-eval-kit</text>
+  <text class="pill-sub" x="308" y="227">100 synthetic cases · stdlib harness</text>
+
+  <rect class="pill" x="548" y="182" width="244" height="58" rx="8"/>
+  <circle class="dot-green" cx="566" cy="204" r="4.5"/>
+  <text class="pill-title" x="580" y="208">repo-contract-check</text>
+  <text class="pill-sub" x="566" y="227">Offline JSON/TOML CLI · cross-OS CI</text>
+
+  <rect class="pill" x="806" y="182" width="242" height="58" rx="8"/>
+  <circle class="dot-amber" cx="824" cy="204" r="4.5"/>
+  <text class="pill-title" x="838" y="208">resource-ledger</text>
+  <text class="pill-sub" x="824" y="227">Deterministic CSV audit CLI (MVP)</text>
+</svg>

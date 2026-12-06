@@ -1,0 +1,46 @@
+name: Grok Builders Evaluation Kit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "grok-builders-eval-kit/**"
+      - ".github/workflows/grok-builders-eval.yml"
+  pull_request:
+    paths:
+      - "grok-builders-eval-kit/**"
+      - ".github/workflows/grok-builders-eval.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: grok-builders-eval-kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile source and tests
+        run: python -m compileall -q src tests
+      - name: Run offline regression tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Build wheel and verify non-editable install from /tmp
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel
+          python -m venv /tmp/eval-wheel-venv
+          /tmp/eval-wheel-venv/bin/pip install dist/*.whl
+          (cd /tmp && /tmp/eval-wheel-venv/bin/grok-eval --output /tmp/report.json)
+          python -c "import json; r=json.load(open('/tmp/report.json', encoding='utf-8')); assert r['mode']=='offline-fixtures' and r['total']==100 and r['passed']==100 and r['failed']==0"

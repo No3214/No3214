@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "no3214-grok-eval"
+version = "0.2.0"
+description = "A reproducible, evidence-bound evaluation harness for AI-assisted software release triage."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Yunuscan Oruk" }]
+keywords = ["grok", "xai", "evaluation", "mcp", "software-supply-chain", "evidence"]
+dependencies = []
+
+[project.scripts]
+grok-eval = "no3214_grok_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+no3214_grok_eval = ["data/*.jsonl"]
