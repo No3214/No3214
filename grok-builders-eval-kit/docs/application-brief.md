@@ -31,6 +31,6 @@ Preuvance is a private, proprietary release-assurance prototype for EU CRA-orien
 
 ## Cost and evidence boundary
 
-Grok Build subscription usage and direct xAI API usage must be treated as separate cost pools unless the specific Builders award terms explicitly say otherwise. The first phase therefore uses offline fixtures; live API evaluation begins only after the award terms, API key, and usage budget are confirmed.
+The Grok for Builders page advertises Ultra, Grok API access, and a shared usage pool, but public materials do not fully specify every billing edge case for direct API calls under the award. Confirm the account's Usage panel and award terms before running live tests. The first phase therefore uses offline fixtures; live evaluation begins only after access and usage treatment are confirmed.
 
 Public repositories and their CI runs are inspectable. Private projects are identified as private and are not offered as public source-code proof. No program acceptance, free Ultra access, live Grok benchmark score, customer deployment, or commercial traction is claimed.
