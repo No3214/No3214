@@ -34,14 +34,14 @@ Run tests:
 
 ## Explicit live Grok run
 
-Live mode uses the official xAI Responses API at https://api.x.ai/v1/responses. It is opt-in and may incur separate API charges.
+Live mode uses the official xAI Responses API at https://api.x.ai/v1/responses. It is opt-in and may consume usage or incur charges depending on the account and program terms.
 
     export XAI_API_KEY="..."
     grok-eval --live --model grok-4.7 --max-requests 7 --output reports/grok-4-7.json
 
 The adapter sends store=false, makes requests sequentially, does not retry automatically, limits each response to 2 MB, and suppresses provider error bodies. The model name is explicit rather than silently tracking a changing default.
 
-Important billing boundary: access to Grok Build or an Ultra subscription does not by itself prove that direct API calls are covered by the same usage pool. Current xAI usage documentation says individual-plan API-key requests are billed by the provider and do not draw from the subscription's included weekly pool. Confirm the exact Grok for Builders award terms and API billing before running a live benchmark.
+Important billing boundary: the Grok for Builders page advertises Ultra, Grok API access, and one shared usage pool. Public documentation also describes usage limits and API credits, but it does not clearly spell out every billing edge case for this specific award. Confirm the account's Usage panel and the Builders award terms before a live run. The harness therefore keeps live requests disabled by default.
 
 ## What the score means
 
@@ -60,7 +60,7 @@ A passing case means only that the response satisfied those deterministic checks
 
 - [Grok for Builders](https://grok.com/builders)
 - [xAI Responses API](https://docs.x.ai/developers/rest-api-reference/inference/responses)
-- [xAI usage limits](https://grok.com/help/models-and-usage/usage-limits)
+- [Grok usage and limits](https://grok.com/help/models-and-usage/usage-limits)
 - [MCP Vulnerability Research](https://github.com/No3214/mcp-vulnerability-research)
 - [Repo Contract Check](https://github.com/No3214/repo-contract-check)
 - [NO3214 public profile](https://github.com/No3214)
