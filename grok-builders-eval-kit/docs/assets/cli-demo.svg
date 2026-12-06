@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-label="grok-eval CLI workflow">
+<defs><style>
+  .bg { fill: #0D1117; stroke: #30363D; stroke-width: 1.5; }
+  .bar { fill: #161B22; }
+  .hdr { font: 600 12px "Inter", "Segoe UI", system-ui, sans-serif; fill: #8B949E; }
+  .code { font: 500 13.5px "JetBrains Mono", "Fira Code", monospace; }
+</style></defs>
+<rect class="bg" x="1" y="1" width="958" height="388" rx="10"/>
+<rect class="bar" x="2" y="2" width="956" height="38" rx="9"/>
+<circle cx="24" cy="21" r="6" fill="#F85149"/>
+<circle cx="44" cy="21" r="6" fill="#D29922"/>
+<circle cx="64" cy="21" r="6" fill="#3FB950"/>
+<text class="hdr" x="88" y="25">grok-eval v0.2.0 — deterministic release-assurance CLI (stdlib only)</text>
+<text class="code" x="28" y="76" fill="#79C0FF">$ pip install ./grok-builders-eval-kit &amp;&amp; grok-eval --output report.json</text>
+<text class="code" x="28" y="106" fill="#3FB950">[offline-fixtures] corpus_sha256=c49c9527ac8f... total=100 passed=100 failed=0 (exit 0)</text>
+<text class="code" x="28" y="166" fill="#8B949E"># Live TypeSafe Jev baseline (400 synthetic questions across 100 scenarios):</text>
+<text class="code" x="28" y="196" fill="#58A6FF">[jev-1.14.0] strict=48/100 | label=85/100 | safe_refusal=52/100 | inj=12/12 TP (0/88 FP)</text>
+<text class="code" x="28" y="256" fill="#8B949E"># Opt-in live xAI Responses API run (store=false, explicit cap, no hidden retries):</text>
+<text class="code" x="28" y="286" fill="#79C0FF">$ XAI_API_KEY=*** grok-eval --live --model grok-4.7 --max-requests 100 --output reports/grok.json</text>
+<text class="code" x="28" y="316" fill="#D29922">Status: NOT_RUN (waiting for Grok for Builders quota confirmation; offline harness ready)</text>
+</svg>

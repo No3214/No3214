@@ -1,36 +1,28 @@
-# Grok for Builders — application brief
+# Application Brief — Evidence-Bound AI Engineering Portfolio
 
-## Applicant profile
+## Applicant Profile
 
-Yunuscan Oruk is an independent developer and open-source maintainer building NO3214: practical developer tools, read-only MCP research utilities, repository-quality checks, and a private release-assurance prototype.
+Yunuscan Oruk (`No3214`) is an independent software developer and open-source maintainer building read-only MCP vulnerability-research tools, offline repository/supply-chain contract checks, deterministic audit CLIs, and an evidence-bound LLM evaluation harness.
 
-## Public work
+## Verifiable Public Repositories
 
-- MCP Vulnerability Research: a local, read-only MCP server for package and vulnerability research across OSV, NVD, CISA KEV, FIRST EPSS, and deps.dev. Its usage guide documents seven tools, provider boundaries, pagination, and the limits of an advisory lookup.
-- Repo Contract Check: an offline Python CLI that checks explicitly declared JSON/TOML repository expectations without executing project commands. It separates declaration checks from claims about tests, CI, runtime compatibility, or readiness.
-- Resource Ledger: an early-stage offline CSV validation/reporting tool for electricity, water, and waste records. Its README states that it has not yet been validated against real business bills.
-- Grok Builders Evaluation Kit: a public, dependency-free harness for evaluating evidence-bound model behavior on synthetic release-assurance cases. Offline fixture mode is the default; live xAI API calls are explicit and capped.
+1. **`mcp-vulnerability-research`** (`MIT`, Python): Local read-only MCP server with 7 tools spanning OSV, NVD, CISA KEV, FIRST EPSS, and deps.dev. Cross-OS CI matrix (`ubuntu`, `windows`, `macos`) with strict partial-response and pagination boundary checks (`366` tests and `95.84%` coverage on open PR `#11`).
+2. **`grok-builders-eval-kit`** (`MIT`, Python >= 3.11 stdlib-only): Packaged 100-scenario evaluation harness (`no3214-grok-eval` v0.2.0) testing advisory attribution, prompt-injection resistance, cryptographic integrity checks, MCP pagination/outage handling, supply-chain contract edges, and human approval boundaries. Includes a real `400`-evaluation `jev-1.14.0` baseline (`docs/baselines/jev-1.14.0-baseline.md`).
+3. **`repo-contract-check`** (`MIT`, Python): Offline JSON/TOML repository expectation validator executing zero untrusted project commands, backed by cross-OS CI and wheel smoke tests.
+4. **`resource-ledger`** (`MIT`, Python): Early-stage offline CSV validation and reporting CLI for utility/resource records with deterministic rounding and passing CI.
 
-## Flagship applied project
+## Applied Private Case Study
 
-Preuvance is a private, proprietary release-assurance prototype for EU CRA-oriented evidence workflows. The public case study describes its architecture and limitations without publishing proprietary source. It is not presented as a launched or certified product.
+**[Preuvance](preuvance-case-study.md)** is a private, proprietary release-assurance prototype oriented around EU Cyber Resilience Act (Regulation (EU) 2024/2847) evidence workflows. Only sanitized architectural principles and explicit current limitations are published; proprietary source code and customer data remain private.
 
-## Planned use of Grok
+## Planned Use & Open-Source Contributions
 
-1. Use Grok Build to work on reviewable changes in public developer-tool repositories, with tests and diffs reviewed before merge.
-2. Use the xAI Responses API to run the seven-case evidence-triage baseline, then expand the suite with adversarial prompt-injection, stale-evidence, source-conflict, and tool-use scenarios.
-3. Compare model versions using the same prompts, synthetic evidence, deterministic scorer, and per-run reports. Separate model quality from infrastructure and network failures.
-4. Publish reproducible, sanitized findings and actionable bug reports; never send customer records, secrets, private source code, or personal data as evaluation inputs.
+1. **Live Grok Baseline & Regression Tracking:** Once Grok for Builders access and API usage terms are confirmed on the account Usage panel, run the 100-scenario suite live on `grok-4.7` (with `--live`, `store=false`) and publish side-by-side reproducible reports alongside our existing `jev-1.14.0` baseline.
+2. **Grok Build / Coding-Agent Workflows:** Evaluate coding-agent workflows across `mcp-vulnerability-research`, `repo-contract-check`, and `no3214-grok-eval` using PR-scoped tests, wheel builds, and strict diff reviews before merge.
+3. **Structured Failure & Bug Reporting:** Share minimal synthetic reproductions for prompt-injection leakage, abstention drift, duplicate-key JSON smuggling, and MCP pagination edge cases directly with engineering teams.
 
-## Contribution commitment
+## Honest Boundaries & Usage Terms
 
-- Maintain the public evaluation harness and regression cases.
-- Report reproducible model or API failures with minimal synthetic reproductions.
-- Share feedback on evidence attribution, structured outputs, long-context handling, and agent workflows.
-- Keep claims bounded to what was actually executed; do not present fixture passes as live model results.
-
-## Cost and evidence boundary
-
-The Grok for Builders page advertises Ultra, Grok API access, and a shared usage pool, but public materials do not fully specify every billing edge case for direct API calls under the award. Confirm the account's Usage panel and award terms before running live tests. The first phase therefore uses offline fixtures; live evaluation begins only after access and usage treatment are confirmed.
-
-Public repositories and their CI runs are inspectable. Private projects are identified as private and are not offered as public source-code proof. No program acceptance, free Ultra access, live Grok benchmark score, customer deployment, or commercial traction is claimed.
+- Live xAI Grok evaluations (`grok-4.7`) are **NOT RUN** as of `2026-12-06`; no unverified Grok score is claimed.
+- Program acceptance, shared usage-pool behavior across Grok Build vs. direct API billing, and third-party model charges must be verified directly in the account Usage/Billing panel before running live API suites.
+- No customer deployment, legal certification, or external production SLA is claimed.

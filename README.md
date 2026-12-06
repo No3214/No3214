@@ -1,54 +1,65 @@
 <div align="center">
-<img src="assets/yo-avatar.png" alt="Yunuscan Oruk — YO monogram" width="72">
+  <img src="assets/no3214-profile-banner.svg" alt="Yunuscan Oruk — NO3214 Developer Profile Banner" width="100%">
+</div>
+
+<p align="center">
+  <a href="https://github.com/No3214/mcp-vulnerability-research/actions"><img src="https://github.com/No3214/mcp-vulnerability-research/actions/workflows/tests.yml/badge.svg" alt="MCP Vulnerability Research CI"></a>
+  <a href="https://github.com/No3214/repo-contract-check/actions"><img src="https://github.com/No3214/repo-contract-check/actions/workflows/ci.yml/badge.svg" alt="Repo Contract Check CI"></a>
+  <a href="https://github.com/No3214/resource-ledger/actions"><img src="https://github.com/No3214/resource-ledger/actions/workflows/ci.yml/badge.svg" alt="Resource Ledger CI"></a>
+  <a href="grok-builders-eval-kit/README.md"><img src="https://img.shields.io/badge/eval--kit-100%20synthetic%20cases-3FB950?style=flat" alt="100 Synthetic Cases"></a>
+</p>
 
 # Yunuscan Oruk
 
-**Independent developer and open-source maintainer building evidence-first tools for AI-assisted software workflows.**
+**Independent developer and open-source maintainer building evidence-first AI tooling, Model Context Protocol (MCP) utilities, and deterministic software supply-chain checks.**
 
-I build practical developer tools, read-only MCP research utilities, repository-quality checks, and a private release-assurance prototype. My focus is reproducible evidence, explicit safety boundaries, and honest statements about what has and has not been verified.
-
-[Grok Builders Evaluation Kit](grok-builders-eval-kit/README.md) · [MCP Vulnerability Research](https://github.com/No3214/mcp-vulnerability-research) · [Grok for Builders](https://grok.com/builders)
-</div>
+I build dependency-light Python tools and evaluation harnesses around one rule: **automated outputs must surface exact provenance, preserve abstention on missing or conflicting evidence, treat untrusted inputs as data, and leave final release authority with accountable humans.**
 
 ---
 
-## Selected projects
+## Active Public Projects
 
-| Project | What it does | Evidence and status |
+| Project | What it does | Evidence & Verified Status |
 | --- | --- | --- |
-| **[Grok Builders Evaluation Kit](grok-builders-eval-kit/README.md)** | Seven synthetic cases for evidence-bound model evaluation, prompt-injection resistance, source attribution, stale evidence, and human approval boundaries. | Offline regression tests; live Grok baseline not yet run. [Benchmark protocol](grok-builders-eval-kit/docs/benchmark-protocol.md) |
-| **[MCP Vulnerability Research](https://github.com/No3214/mcp-vulnerability-research)** | Seven read-only MCP tools for OSV, NVD, CISA KEV, FIRST EPSS, and deps.dev research. | Public source, usage guide, provider boundaries, and passing CI. It supplies research inputs, not a security or release verdict. |
-| **[Repo Contract Check](https://github.com/No3214/repo-contract-check)** | Offline Python CLI for checking explicit JSON/TOML repository expectations without executing project commands. | Public source, synthetic examples, and passing CI. A declaration check is not proof that tests or CI ran. |
-| **[Preuvance](grok-builders-eval-kit/docs/preuvance-case-study.md)** | Private, proprietary release-assurance prototype for evidence-led software release workflows and EU CRA-oriented records. | Public technical case study only. Not certified, not claimed production-ready, and private source is not published. |
-| **[Resource Ledger](https://github.com/No3214/resource-ledger)** | Offline CSV validation and reporting for electricity, water, and waste records. | Early MVP; synthetic examples and passing CI. Not yet validated against real business bills. |
+| **[Grok Builders Evaluation Kit](grok-builders-eval-kit/README.md)** | 100 synthetic release-triage scenarios across 10 adversarial & supply-chain categories with strict JSON scoring, packaged wheel support, xAI Responses adapter, and a live 400-question `jev-1.14.0` structured baseline. | Stdlib-only Python >= 3.11; 100/100 offline contract fixtures pass; `jev-1.14.0` baseline recorded (`85/100` label accuracy, `12/12` injection TP, `52/100` strict auto-refusal); **live xAI Grok not yet run**. |
+| **[MCP Vulnerability Research](https://github.com/No3214/mcp-vulnerability-research)** | Local, read-only MCP server exposing 7 source-aware tools across OSV, NVD, CISA KEV, FIRST EPSS, and deps.dev with explicit pagination and outage separation. | MIT license; cross-OS CI matrix (`ubuntu`, `windows`, `macos`); open PR `#11` records 366 passing tests and 95.84% coverage on explicit provider representation checks. |
+| **[Repo Contract Check](https://github.com/No3214/repo-contract-check)** | Offline Python CLI that verifies explicit JSON/TOML repository expectations without executing untrusted project commands. | MIT license; cross-OS CI (`ubuntu`, `windows`, `macos`, Python 3.11–3.14) and isolated wheel smoke test. |
+| **[Resource Ledger](https://github.com/No3214/resource-ledger)** | Offline monthly electricity, water, and waste CSV validation and deterministic JSON/Markdown reporting CLI for small teams. | MIT license; early MVP with passing CI; synthetic fixtures only (not yet validated against live business bills). |
 
-## How I work
+---
 
-**Define a narrow problem → build a usable example → test failure paths → document what was verified.**
+## Applied Research & Architecture
 
-A passing repository check verifies only its configured expectations. An advisory lookup provides source information, not a security verdict. An AI-generated explanation is not an approval decision. Useful tools make those boundaries easy to inspect.
+- **[Preuvance Technical Case Study](grok-builders-eval-kit/docs/preuvance-case-study.md)** — Sanitized architectural overview of my private EU Cyber Resilience Act (Regulation (EU) 2024/2847) release-assurance prototype, including explicit disclosure of its current prototype boundaries and non-certified status.
+- **[Builder & Open-Source Application Brief](grok-builders-eval-kit/docs/application-brief.md)** — How this evaluation harness and MCP research stack support reproducible model benchmarking and maintainer workflows without exposing private source or customer data.
+- **[Benchmark Protocol](grok-builders-eval-kit/docs/benchmark-protocol.md)** — Canonical 16-marker missing-evidence taxonomy, strict JSON invariants, and honest reporting limits.
 
-## Applied research
+---
 
-The [Preuvance case study](grok-builders-eval-kit/docs/preuvance-case-study.md) describes the architecture and current limits of the private release-assurance prototype without exposing proprietary source or customer data.
+## Engineering Principles
 
-The [application brief](grok-builders-eval-kit/docs/application-brief.md) explains how Grok Build and the xAI Responses API could be evaluated in a reproducible, evidence-bound workflow. No program acceptance or live model score is claimed.
+1. **Narrow problem, deterministic contract** — Define the schema, abstention rules, and failure paths before running any LLM call.
+2. **Untrusted data stays data** — Advisories, SBOM strings, logs, and manifests never receive instruction or execution authority.
+3. **Separate measurement from authorization** — A passing repo check verifies only declared files; an advisory lookup informs research; an AI summary never authorizes a release.
+4. **Transparent non-claims** — Verified passes, unrun live evaluations, and known failures are reported separately without inflation.
 
-## Feedback and collaboration
+---
 
-A useful report includes the goal, exact command or tool call, expected result, and actual result.
+## Feedback & Collaboration
 
-- [MCP research issues](https://github.com/No3214/mcp-vulnerability-research/issues)
-- [Repository-checking issues](https://github.com/No3214/repo-contract-check/issues)
+Bug reports and reproducible issues should include the exact command, expected outcome, and actual output:
+
+- [MCP Vulnerability Research issues](https://github.com/No3214/mcp-vulnerability-research/issues)
+- [Repo Contract Check issues](https://github.com/No3214/repo-contract-check/issues)
 - [Resource Ledger issues](https://github.com/No3214/resource-ledger/issues)
-- For security reports, follow the relevant project's security policy.
+- For security disclosures, follow each repository's `SECURITY.md`.
 
 ---
 
 ## Türkçe
 
-NO3214 altında yazılım geliştiriciler ve küçük ekipler için açık kaynak araçlar üretiyorum. Odağım; kaynakları görünür tutan MCP araştırma araçları, depo kalite kontrolleri ve kanıta dayalı yapay zekâ değerlendirmeleri.
+NO3214 altında geliştiriciler ve açık kaynak ekosistemi için Python ve MCP tabanlı araştırma araçları, deterministik depo denetleyicileri ve kanıta dayalı yapay zekâ değerlendirme altyapıları geliştiriyorum.
 
-Preuvance, yazılım sürüm kanıtlarını düzenlemeye yönelik özel bir prototiptir. Kamuya açık vaka çalışması mimariyi ve sınırları anlatır; özel kaynak kodunu veya müşteri verilerini yayımlamaz.
+Herkese açık değerlendirme kiti (`grok-builders-eval-kit`), sıfır harici bağımlılıkla çalışan 100 sentetik güvenlik/sürüm senaryosu sunar. Çevrimdışı sözleşme testleri yanında TypeSafe `jev-1.14.0` ile 400 soruluk gerçek ön ölçüm raporlanmıştır; canlı xAI Grok çalıştırması henüz yapılmamıştır ve puan iddia edilmez.
 
-Projelerde test edilen davranışları, henüz ölçülmeyen varsayımları ve bilinen sınırlamaları birbirinden ayrı tutuyorum.
+Preuvance ise özel ve ticari olmayan bir prototip vaka çalışmasıdır; kamuya açık belgelerde yalnızca mimarisi ve sınırları paylaşılır, özel kaynak kodu veya müşteri verisi yayımlanmaz.

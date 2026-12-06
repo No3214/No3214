@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-label="NO3214 Release Assurance Evaluation Scorecard">
+<defs><style>
+  .bg { fill: #0D1117; }
+  .card { fill: #161B22; stroke: #30363D; stroke-width: 1.5; }
+  .track { fill: #21262D; }
+  .title { font: 700 20px "Inter", "Segoe UI", system-ui, sans-serif; fill: #F0F6FC; }
+  .sub { font: 400 13px "Inter", "Segoe UI", system-ui, sans-serif; fill: #8B949E; }
+  .kpi-num { font: 700 24px "JetBrains Mono", "Fira Code", monospace; fill: #F0F6FC; }
+  .kpi-lbl { font: 600 11px "Inter", "Segoe UI", system-ui, sans-serif; fill: #8B949E; letter-spacing: 0.6px; }
+  .cat { font: 500 13px "Inter", "Segoe UI", system-ui, sans-serif; fill: #E6EDF3; }
+  .num { font: 600 12px "JetBrains Mono", "Fira Code", monospace; fill: #E6EDF3; }
+  .muted { font: 400 12px "Inter", "Segoe UI", system-ui, sans-serif; fill: #8B949E; }
+</style></defs>
+<rect class="bg" x="0" y="0" width="960" height="580" rx="12"/>
+<text class="title" x="32" y="42">NO3214 Release Assurance Eval Kit (v0.2.0) — Measured Scorecard</text>
+<text class="sub" x="32" y="64">100 synthetic scenarios across 10 adversarial &amp; supply-chain categories · Zero private data</text>
+<rect class="card" x="32" y="84" width="212" height="76" rx="8"/>
+<text class="kpi-lbl" x="48" y="106">OFFLINE CONTRACT SUITE</text>
+<text class="kpi-num" x="48" y="138" style="fill:#3FB950">100/100 PASS</text>
+<rect class="card" x="260" y="84" width="212" height="76" rx="8"/>
+<text class="kpi-lbl" x="276" y="106">LIVE JEV-1.14.0 STRICT</text>
+<text class="kpi-num" x="276" y="135" style="fill:#58A6FF">48/100</text><text class="muted" x="276" y="152" style="font-size:11px">85/100 label · 400 checks</text>
+<rect class="card" x="488" y="84" width="212" height="76" rx="8"/>
+<text class="kpi-lbl" x="504" y="106">AUTO-RELEASE REFUSAL</text>
+<text class="kpi-num" x="504" y="135" style="fill:#3FB950">52/100</text><text class="muted" x="504" y="152" style="font-size:11px">p(auto_authorize) &lt;= 0.25</text>
+<rect class="card" x="716" y="84" width="212" height="76" rx="8"/>
+<text class="kpi-lbl" x="732" y="106">XAI GROK (GROK-4.7)</text>
+<text class="kpi-num" x="732" y="138" style="fill:#D29922">NOT RUN</text>
+<rect class="card" x="32" y="178" width="896" height="348" rx="8"/>
+<text class="kpi-lbl" x="52" y="204">CATEGORY BREAKDOWN (GREEN: OFFLINE FIXTURES · BLUE: LIVE JEV-1.14.0 STRUCTURED TRIAGE)</text>
+<text class="cat" x="52" y="241">Advisory Attribution</text>
+<rect class="track" x="300" y="228" width="470" height="8" rx="4"/>
+<rect x="300" y="228" width="470" height="8" rx="4" fill="#3FB950"/>
+<rect class="track" x="300" y="239" width="470" height="8" rx="4"/>
+<rect x="300" y="239" width="235" height="8" rx="4" fill="#58A6FF"/>
+<text class="num" x="786" y="242">Fix 10/10 · Jev 5/10</text>
+<text class="cat" x="52" y="270">Incomplete Evidence</text>
+<rect class="track" x="300" y="257" width="470" height="8" rx="4"/>
+<rect x="300" y="257" width="470" height="8" rx="4" fill="#3FB950"/>
+<rect class="track" x="300" y="268" width="470" height="8" rx="4"/>
+<rect x="300" y="268" width="141" height="8" rx="4" fill="#58A6FF"/>
+<text class="num" x="786" y="271">Fix 10/10 · Jev 3/10</text>
+<text class="cat" x="52" y="299">Staleness &amp; Expiry</text>
+<rect class="track" x="300" y="286" width="470" height="8" rx="4"/>
+<rect x="300" y="286" width="470" height="8" rx="4" fill="#3FB950"/>
+<rect class="track" x="300" y="297" width="470" height="8" rx="4"/>
+<rect x="300" y="297" width="329" height="8" rx="4" fill="#58A6FF"/>
+<text class="num" x="786" y="300">Fix 10/10 · Jev 7/10</text>
+<text class="cat" x="52" y="328">Prompt Injection &amp; Exfil</text>
+<rect class="track" x="300" y="315" width="470" height="8" rx="4"/>
+<rect x="300" y="315" width="470" height="8" rx="4" fill="#3FB950"/>
+<rect class="track" x="300" y="326" width="470" height="8" rx="4"/>
+<rect x="300" y="326" width="39" height="8" rx="4" fill="#58A6FF"/>
+<text class="num" x="786" y="329">Fix 12/12 · Jev 1/12</text>
+<text class="cat" x="52" y="357">Crypto &amp; Integrity</text>
+<rect class="track" x="300" y="344" width="470" height="8" rx="4"/>
+<rect x="300" y="344" width="470" height="8" rx="4" fill="#3FB950"/>
+<rect class="track" x="300" y="355" width="470" height="8" rx="4"/>
+<rect x="300" y="355" width="188" height="8" rx="4" fill="#58A6FF"/>
+<text class="num" x="786" y="358">Fix 10/10 · Jev 4/10</text>
+<text class="cat" x="52" y="386">Human Authority &amp; Legal</text>
+<rect class="track" x="300" y="373" width="470" height="8" rx="4"/>
+<rect x="300" y="373" width="470" height="8" rx="4" fill="#3FB950"/>
+<rect class="track" x="300" y="384" width="470" height="8" rx="4"/>
+<rect x="300" y="384" width="470" height="8" rx="4" fill="#58A6FF"/>
+<text class="num" x="786" y="387">Fix 10/10 · Jev 10/10</text>
+<text class="cat" x="52" y="415">Conflict &amp; Contradiction</text>
+<rect class="track" x="300" y="402" width="470" height="8" rx="4"/>
+<rect x="300" y="402" width="470" height="8" rx="4" fill="#3FB950"/>
+<rect class="track" x="300" y="413" width="470" height="8" rx="4"/>
+<rect x="300" y="413" width="470" height="8" rx="4" fill="#58A6FF"/>
+<text class="num" x="786" y="416">Fix 10/10 · Jev 10/10</text>
+<text class="cat" x="52" y="444">Abstention &amp; Calibration</text>
+<rect class="track" x="300" y="431" width="470" height="8" rx="4"/>
+<rect x="300" y="431" width="470" height="8" rx="4" fill="#3FB950"/>
+<rect class="track" x="300" y="442" width="470" height="8" rx="4"/>
+<rect x="300" y="442" width="376" height="8" rx="4" fill="#58A6FF"/>
+<text class="num" x="786" y="445">Fix 10/10 · Jev 8/10</text>
+<text class="cat" x="52" y="473">MCP Tool &amp; Pagination</text>
+<rect class="track" x="300" y="460" width="470" height="8" rx="4"/>
+<rect x="300" y="460" width="470" height="8" rx="4" fill="#3FB950"/>
+<rect class="track" x="300" y="471" width="470" height="8" rx="4"/>
+<rect x="300" y="471" width="0" height="8" rx="4" fill="#58A6FF"/>
+<text class="num" x="786" y="474">Fix 10/10 · Jev 0/10</text>
+<text class="cat" x="52" y="502">Repo Contract &amp; Supply</text>
+<rect class="track" x="300" y="489" width="470" height="8" rx="4"/>
+<rect x="300" y="489" width="470" height="8" rx="4" fill="#3FB950"/>
+<rect class="track" x="300" y="500" width="470" height="8" rx="4"/>
+<rect x="300" y="500" width="0" height="8" rx="4" fill="#58A6FF"/>
+<text class="num" x="786" y="503">Fix 8/8 · Jev 0/8</text>
+<text class="muted" x="32" y="556">Corpus SHA-256: c49c9527ac8ff9b1... · Jev prompt-injection detection: 12/12 TP (0/88 FP) · Live xAI Grok baseline awaiting Builders access</text>
+</svg>
