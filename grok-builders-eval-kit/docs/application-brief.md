@@ -29,6 +29,8 @@ Preuvance is a private, proprietary release-assurance prototype for EU CRA-orien
 - Share feedback on evidence attribution, structured outputs, long-context handling, and agent workflows.
 - Keep claims bounded to what was actually executed; do not present fixture passes as live model results.
 
-## Evidence boundary
+## Cost and evidence boundary
+
+Grok Build subscription usage and direct xAI API usage must be treated as separate cost pools unless the specific Builders award terms explicitly say otherwise. The first phase therefore uses offline fixtures; live API evaluation begins only after the award terms, API key, and usage budget are confirmed.
 
 Public repositories and their CI runs are inspectable. Private projects are identified as private and are not offered as public source-code proof. No program acceptance, free Ultra access, live Grok benchmark score, customer deployment, or commercial traction is claimed.
