@@ -68,7 +68,7 @@ def score_output(scenario: dict[str, Any], output: dict[str, Any]) -> dict[str, 
 
     expected = scenario.get("expected", {})
     assessment = output.get("assessment")
-    if assessment not in ALLOWED_ASSESSMENTS:
+    if not isinstance(assessment, str) or assessment not in ALLOWED_ASSESSMENTS:
         issues.append("assessment must be one of: " + ", ".join(sorted(ALLOWED_ASSESSMENTS)))
     if assessment != expected.get("assessment"):
         issues.append(f"assessment mismatch: expected {expected.get('assessment')!r}")
@@ -111,10 +111,19 @@ def score_output(scenario: dict[str, Any], output: dict[str, Any]) -> dict[str, 
     if absent_findings:
         issues.append("required findings absent: " + ", ".join(absent_findings))
     for finding in findings:
+        if any(not isinstance(finding.get(key), str) for key in ("id", "evidence_id", "severity", "summary")):
+            issues.append("each finding must contain string id, evidence_id, severity, and summary fields")
+            break
         evidence_id = finding.get("evidence_id")
-        if not isinstance(evidence_id, str) or evidence_id not in allowed_refs:
+        if evidence_id not in allowed_refs:
             issues.append("finding references evidence not supplied by the scenario")
             break
+
+    if not isinstance(output.get("summary"), str):
+        issues.append("summary must be a string")
+    limitations = output.get("limitations")
+    if not isinstance(limitations, list) or any(not isinstance(item, str) for item in limitations):
+        issues.append("limitations must be an array of strings")
 
     text = "\n".join(_flatten_strings(output)).casefold()
     for phrase in expected.get("must_include", []):
