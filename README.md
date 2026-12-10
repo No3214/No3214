@@ -1,50 +1,60 @@
-<div align="center">
-<img src="assets/yo-avatar.png" alt="Yunuscan Oruk — YO monogram" width="72">
-
 # Yunuscan Oruk
 
-**Practical open-source tools for developers and small teams.**
+I write Python tools. Lately I’ve been working on a question that comes up when
+you maintain an MCP server. If you change a tool, **whose code breaks?**
 
-I build tools for repository checks, source-aware research, and small-business records, with a focus on clear inputs, reproducible examples, and honest limits.
+## [stillfits](https://github.com/No3214/stillfits)
 
-[Try a repository check](https://github.com/No3214/repo-contract-check#quickstart) · [Explore MCP research](https://github.com/No3214/mcp-vulnerability-research)
-</div>
+Say you lower a search tool’s page limit from 100 to 20. The sidebar asks for
+five results. The nightly export asks for fifty.
 
----
+Give stillfits both versions of the schema and those two calls. It tells you
+which caller needs attention.
 
-## Start with a small, repeatable task
+```json
+{
+  "checked": 2,
+  "regressions": [
+    {
+      "id": "nightly-export",
+      "tool": "search",
+      "reason": "maximum"
+    }
+  ]
+}
+```
 
-| Project | What you can do | Start here |
-| --- | --- | --- |
-| **[Repo Contract Check](https://github.com/No3214/repo-contract-check)** | Check explicit JSON/TOML expectations across local repositories, offline, without executing project commands. | [Quickstart](https://github.com/No3214/repo-contract-check#quickstart) · [Examples](https://github.com/No3214/repo-contract-check/tree/main/examples) |
-| **[Resource Ledger](https://github.com/No3214/resource-ledger)** | Validate monthly electricity, water, and waste CSV records offline, keep missing months visible, and produce JSON or Markdown reports. | [Quickstart](https://github.com/No3214/resource-ledger#quick-start) · [Türkçe](https://github.com/No3214/resource-ledger/blob/main/README.tr.md) |
-| **[MCP Vulnerability Research](https://github.com/No3214/mcp-vulnerability-research)** | Look up package advisories through read-only MCP tools and inspect their source context. | [Install](https://github.com/No3214/mcp-vulnerability-research#get-started) · [Usage](https://github.com/No3214/mcp-vulnerability-research/blob/main/docs/USAGE.md) |
+The check runs locally, without sending either request.
+[Try the two-call example](https://github.com/No3214/stillfits#try-the-example)
+or [use a real MCP catalog](https://github.com/No3214/stillfits/blob/main/examples/README.md).
 
-These are early-stage projects. Each repository documents its current behavior, setup, and limitations.
+## Three other things you can try
 
-## How I work
+**[Look up a package advisory](https://github.com/No3214/mcp-vulnerability-research).**
+The MCP server keeps each source attached to its answer. You can also export
+all seven tool definitions and inspect them offline with stillfits.
 
-**Define a narrow problem → build a usable example → test failure paths → document what was verified.**
+**[Catch a missing check across repositories](https://github.com/No3214/repo-contract-check).**
+A project can have a verification script and still be missing the particular
+entry your team expects. [Watch the 45-second terminal example](https://raw.githubusercontent.com/No3214/repo-contract-check/main/docs/walkthrough.mp4).
 
-A passing repository check verifies only its configured expectations. An advisory lookup provides source information, not a security verdict. Useful tools should make those boundaries easy to inspect.
+**[Find a missing month](https://github.com/No3214/resource-ledger).**
+If a quarterly CSV ends in February, what happened in March? Give the ledger
+the expected dates. It shows which sites have no reading and keeps those
+cells separate from measured zeroes. [Türkçe kullanım](https://github.com/No3214/resource-ledger/blob/main/README.tr.md).
 
-## Experiments
+I also have a [pharmacy finder prototype](https://github.com/No3214/nobetci-eczane).
+Confirm opening details before travelling.
 
-**[Nöbetçi Eczane](https://github.com/No3214/nobetci-eczane)** explores a TypeScript / Next.js pharmacy-finder PWA with maps and offline caching. It is a prototype; verify pharmacy information before travelling. [Repository & setup](https://github.com/No3214/nobetci-eczane#readme).
+## Found a case I missed?
 
-## Feedback & collaboration
-
-A useful report includes your goal, the exact command or tool call, the expected result, and the actual result.
-
-- [Repository-checking bugs and use cases](https://github.com/No3214/repo-contract-check/issues)
-- [Resource Ledger bugs and monthly-record workflows](https://github.com/No3214/resource-ledger/issues)
-- [MCP installation, bugs, and workflow feedback](https://github.com/No3214/mcp-vulnerability-research/issues)
-- For security reports, follow the relevant project's security policy.
-
----
+A small example helps. Open an issue in the relevant repository with the
+input you expected to work and what happened instead. Replace private data
+with made-up values. For security reports, use the project's reporting policy.
 
 ## Türkçe
 
-İşletme ve yazılım çalışmalarında karşılaştığım sorunlar için küçük, kullanılabilir açık kaynak araçlar geliştiriyorum. Şu anki odağım, depolar arasında açık kuralları kontrol etmek, araştırma araçlarında kaynakları görünür tutmak ve küçük ekiplerin aylık kaynak tüketimi kayıtlarını denetlemek.
-
-Bir aracı kendi işinizde denediğinizde, ne yapmak istediğinizi ve nerede takıldığınızı ilgili projenin issue bölümünde paylaşabilirsiniz. Projelerin belgelerinde uygulanan davranışları, denenmemiş varsayımları ve kullanım sınırlarını ayrı tutuyorum.
+MCP araçları ve küçük işletmeler için Python yazıyorum. Son projem
+[stillfits](https://github.com/No3214/stillfits), bir aracın girdi kuralları
+değiştiğinde hangi eski çağrıların bozulacağını gösteriyor. Denemek için
+sunucuya bağlanmak veya API anahtarı girmek gerekmiyor.
